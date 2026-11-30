@@ -1,0 +1,66 @@
+{
+    "from_email": "puntos@harkerlloreda.com",
+    "from_name": "Harker Lloreda",
+    "merge_language": "handlebars",
+    "plantillas": [
+        {
+            "slug": "puntos-acumulados",
+            "archivo": "puntos-acumulados.html",
+            "asunto": "Acumulaste {{puntos}} puntos — Plan de Fidelización Harker Lloreda",
+            "destinatario": "Paciente",
+            "ejemplo": {
+                "nombre": "María",
+                "puntos": "1.250",
+                "saldo": "4.800",
+                "vigencia_meses": 12,
+                "portal_url": "https://puntos.harkerlloreda.com"
+            }
+        },
+        {
+            "slug": "canje-confirmado",
+            "archivo": "canje-confirmado.html",
+            "asunto": "Confirmación de tu canje — Plan de Fidelización Harker Lloreda",
+            "destinatario": "Paciente",
+            "ejemplo": {
+                "nombre": "María",
+                "premio": "Limpieza facial profunda",
+                "codigo": "HL-7Q2K9",
+                "puntos_usados": "3.000",
+                "dinero_pagado": "$120.000 COP"
+            }
+        },
+        {
+            "slug": "canje-nuevo-gerencia",
+            "archivo": "canje-nuevo-gerencia.html",
+            "asunto": "Nuevo canje de puntos — {{codigo}}",
+            "destinatario": "Gerencia (setting management_notification_email)",
+            "ejemplo": {
+                "paciente": "María Gómez",
+                "documento": "1020304050",
+                "codigo": "HL-7Q2K9",
+                "premio": "Limpieza facial profunda",
+                "puntos_usados": "3.000",
+                "dinero_pagado": "$120.000 COP",
+                "metodo_pago": "Puntos + dinero"
+            }
+        },
+        {
+            "slug": "reporte-carga-facturacion",
+            "archivo": "reporte-carga-facturacion.html",
+            "asunto": "{{#if error}}Error en la carga diaria de facturación{{else}}Carga diaria de facturación: {{acreditadas}} acreditadas, {{pendientes}} pendientes{{/if}}",
+            "destinatario": "Gerencia (setting management_notification_email)",
+            "ejemplo": {
+                "error": "",
+                "filas_revisadas": 42,
+                "acreditadas": 40,
+                "pacientes_creados": 3,
+                "pendientes": 2,
+                "puntos_acreditados": "18.350",
+                "filas_pendientes": [
+                    { "fila": 17, "nombre": "Juan Pérez", "documento": "79123456", "mensaje": "El documento no coincide con ningún paciente." },
+                    { "fila": 23, "nombre": "", "documento": "", "mensaje": "Falta el valor facturado." }
+                ]
+            }
+        }
+    ]
+}
