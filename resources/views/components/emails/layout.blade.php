@@ -15,7 +15,7 @@
                 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background-color:#FFFFFF;border-radius:20px;border:1px solid #E7E5E1;overflow:hidden;">
                     <tr>
                         <td style="background-color:#335C82;padding:26px 36px;">
-                            <x-brand-logo style="height:24px;width:auto;display:block;color:#FFFFFF" />
+                            <img src="{{ asset('img/email/logo-blanco.png') }}" width="134" height="24" alt="Harker Lloreda" style="display:block;border:0;height:24px;width:134px;">
                         </td>
                     </tr>
                     <tr>

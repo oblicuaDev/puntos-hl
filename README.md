@@ -145,6 +145,7 @@ Ya corren vía el contenedor `scheduler` (`routes/console.php`):
 - **Acceso a wp-admin de `webadmin.harkerlloreda.com`**: para instalar el plugin `hl-puntos-sso-bridge` en producción.
 - **Credenciales de Payzen**: pendientes de Katherine.
 - **Brand book / identidad visual**: la UI actual usa un tema neutro (Tailwind, sin colores de marca) a propósito, fácil de reemplazar una vez llegue el material de diseño.
-- **Servicio SMTP transaccional** para los correos reales de producción (en dev se usa Mailpit).
+- ~~Correo transaccional~~ — hecho: Mailchimp Transactional (Mandrill) por SMTP (`smtp.mandrillapp.com:2525`, usuario = cualquier texto, contraseña = API key de Mandrill). Se usa el puerto **2525** porque en el servidor cPanel/GoDaddy los puertos 587/465 los intercepta el MTA local (falla el TLS). Dominio verificado y configurado en producción el 2026-11-30. En dev se sigue usando Mailpit.
+- ~~Recarga de saldo en sms.to~~ — hecha. El envío real de códigos por SMS solo requiere `SMS_DRIVER=smsto` + `SMSTO_API_KEY` en el `.env` de producción.
 - **Iconos para el manifest PWA** (`public/manifest.json` está vacío de iconos hasta tener assets de marca).
 - CSP (Content-Security-Policy) no se activó todavía: requiere afinar nonces/dominios permitidos (Trix, jsDelivr) sin romper la app — queda como tarea de hardening previa al lanzamiento.
