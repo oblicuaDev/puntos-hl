@@ -132,6 +132,26 @@ Cuando Katherine entregue las credenciales reales de Payzen/Izipay:
 
 No se requiere ningún otro cambio: `RedemptionService` y la UI de checkout no conocen el proveedor de pago, solo el contrato `PaymentGatewayContract`.
 
+## Tarjeta digital: Google Wallet y QR (actualmente en modo "stub")
+
+Cada paciente tiene una tarjeta (`loyalty_cards`, una por paciente) que se crea la primera vez que entra a **Mi cuenta**. La tarjeta tiene dos usos:
+
+- **QR de consulta**: `/tarjeta/{token}` es una página pública con el saldo, su equivalencia en pesos, los vencimientos por lote y el historial. El token es opaco: no lleva cédula ni teléfono, y la cédula se muestra enmascarada. Si el paciente está bloqueado o eliminado, la página no muestra datos. Desde **Pacientes → Regenerar QR** el token se cambia y el QR anterior deja de funcionar.
+- **Google Wallet**: el botón «Agregar a Google Wallet» de Mi cuenta crea o actualiza el objeto de la tarjeta por API y redirige al enlace firmado. El QR de la tarjeta es el mismo de la consulta. Volver a agregarla reutiliza el mismo objeto, así que no hay duplicados.
+
+**Sincronización**: cualquier movimiento de puntos (acumulación, canje, reverso, vencimiento, saldo inicial) y cualquier cambio de nombre o estado del paciente encola `SyncLoyaltyCardToWallet`, que actualiza el saldo y el estado en Wallet. Solo aplica a pacientes que ya agregaron la tarjeta, y se ejecuta en el worker `queue`.
+
+Con `WALLET_DRIVER=stub` (el valor por defecto) no se llama a Google: el botón lleva a la página de consulta y la sincronización solo escribe en el log.
+
+Para activar Google Wallet:
+
+1. En la [consola de Google Pay & Wallet](https://pay.google.com/business/console), crear la cuenta emisora de Harker Lloreda y copiar el **Issuer ID**.
+2. En Google Cloud, habilitar la **Google Wallet API**, crear una cuenta de servicio y descargar su JSON a `storage/app/private/google-wallet-service-account.json`. Nunca va en el repositorio ni en el frontend.
+3. En la consola de Wallet, agregar el correo de esa cuenta de servicio como usuario del emisor.
+4. En `.env`: `WALLET_DRIVER=google`, `GOOGLE_WALLET_ISSUER_ID=…` y, si cambia la ruta, `GOOGLE_WALLET_CREDENTIALS`. El logo debe ser una URL pública HTTPS (`GOOGLE_WALLET_LOGO_URL`; por defecto el icono 512 del portal).
+5. Ejecutar `php artisan wallet:sync-class` para crear la clase de la tarjeta. Repetirlo si cambia el logo, el nombre o el color.
+6. Probar con un usuario de prueba del emisor (mientras la clase no esté aprobada, solo esos usuarios pueden agregar la tarjeta). Luego solicitar a Google la publicación desde la consola, para que funcione con cualquier paciente.
+
 ## Tareas programadas
 
 Ya corren vía el contenedor `scheduler` (`routes/console.php`):

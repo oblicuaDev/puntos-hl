@@ -1,6 +1,8 @@
 <?php
 
+use App\Jobs\SyncLoyaltyCardToWallet;
 use App\Models\AdminUser;
+use App\Models\LoyaltyCard;
 use App\Models\Patient;
 use App\Support\Phone;
 use Illuminate\Support\Facades\Auth;
@@ -134,6 +136,13 @@ new class extends Component
         $patient = Patient::findOrFail($id);
         $patient->update(['status' => $patient->status === 'active' ? 'blocked' : 'active']);
         unset($this->patients, $this->statusCounts);
+    }
+
+    /** Invalida el QR de la tarjeta (p. ej. si el paciente lo compartió o lo perdió). */
+    public function regenerateCardToken(int $id): void
+    {
+        LoyaltyCard::forPatient(Patient::findOrFail($id))->regenerateToken();
+        SyncLoyaltyCardToWallet::dispatchIfIssued($id);
     }
 
     public function closeModal(): void
@@ -288,6 +297,7 @@ new class extends Component
                             <td class="px-5 py-3">
                                 <div class="flex items-center justify-end gap-1">
                                     <button wire:click="edit({{ $patient->id }})" class="rounded-lg px-3 py-1.5 text-sm font-medium text-azul hover:bg-azul/10 transition-colors">Editar</button>
+                                    <button wire:click="regenerateCardToken({{ $patient->id }})" wire:confirm="¿Regenerar el QR de la tarjeta de {{ $patient->fullName() }}? El código anterior dejará de funcionar." class="rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink hover:bg-black/5 transition-colors">Regenerar QR</button>
                                     <button wire:click="toggleStatus({{ $patient->id }})" class="rounded-lg px-3 py-1.5 text-sm font-medium {{ $patient->status === 'active' ? 'text-amber-700 hover:bg-amber-50' : 'text-emerald-700 hover:bg-emerald-50' }} transition-colors">
                                         {{ $patient->status === 'active' ? 'Bloquear' : 'Activar' }}
                                     </button>

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Portal\LoyaltyCardController;
 use App\Http\Controllers\Portal\PayzenCheckoutController;
 use App\Http\Controllers\Portal\StubPaymentController;
 use App\Models\Banner;
@@ -23,6 +24,13 @@ Route::get('/terminos-y-condiciones', function () {
     ]);
 })->name('portal.legal');
 
+// Consulta de la tarjeta digital al escanear su QR (HL-32). Pública: el
+// token es opaco y revocable; nunca va la cédula ni el teléfono en la URL.
+Route::get('/tarjeta/{token}', [LoyaltyCardController::class, 'show'])
+    ->where('token', '[A-Za-z0-9]{1,64}')
+    ->name('portal.card.show')
+    ->middleware('throttle:30,1');
+
 // Invitados únicamente.
 Route::middleware('guest:patient')->group(function () {
     Route::view('/login', 'portal.login')->name('portal.login')->middleware('throttle:20,1');
@@ -43,6 +51,9 @@ Route::post('/logout', function () {
 Route::middleware('auth:patient')->group(function () {
     Route::view('/mi-cuenta', 'portal.dashboard')->name('portal.dashboard');
     Route::view('/premios', 'portal.rewards.index')->name('portal.rewards.index');
+    Route::get('/mi-cuenta/google-wallet', [LoyaltyCardController::class, 'addToWallet'])
+        ->name('portal.wallet.add')
+        ->middleware('throttle:10,1');
 
     Route::get('/premios/{reward:slug}', function (Reward $reward) {
         return view('portal.rewards.show', ['reward' => $reward]);

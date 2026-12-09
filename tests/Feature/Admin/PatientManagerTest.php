@@ -3,6 +3,7 @@
 namespace Tests\Feature\Admin;
 
 use App\Models\AdminUser;
+use App\Models\LoyaltyCard;
 use App\Models\Patient;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
@@ -123,5 +124,24 @@ class PatientManagerTest extends TestCase
 
         $component->call('toggleStatus', $patient->id);
         $this->assertSame('active', $patient->refresh()->status);
+    }
+
+    public function test_regenerating_the_qr_invalidates_the_previous_code(): void
+    {
+        $this->actingAs($this->adminUser(), 'admin');
+        $patient = Patient::create([
+            'document_number' => '777',
+            'first_name' => 'Ana',
+            'last_name' => 'Pérez',
+            'password' => 'x',
+        ]);
+        $oldToken = LoyaltyCard::forPatient($patient)->public_token;
+
+        Livewire::test('admin.patient-manager')->call('regenerateCardToken', $patient->id);
+
+        $newToken = $patient->loyaltyCard()->value('public_token');
+        $this->assertNotSame($oldToken, $newToken);
+        $this->get('/tarjeta/'.$oldToken)->assertNotFound();
+        $this->get('/tarjeta/'.$newToken)->assertOk();
     }
 }

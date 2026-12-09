@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -58,6 +59,17 @@ class Patient extends Authenticatable
     public function redemptions(): HasMany
     {
         return $this->hasMany(Redemption::class);
+    }
+
+    public function loyaltyCard(): HasOne
+    {
+        return $this->hasOne(LoyaltyCard::class);
+    }
+
+    /** Cédula enmascarada para mostrar en pantallas públicas (p. ej. CC ••••1234). */
+    public function maskedDocument(): string
+    {
+        return trim($this->document_type.' ••••'.mb_substr((string) $this->document_number, -4));
     }
 
     /** Saldo vigente: suma de puntos restantes en lotes activos no vencidos. */

@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\LoyaltyCard;
 use App\Models\PointBatch;
 use App\Models\Reward;
 use Illuminate\Support\Facades\Auth;
@@ -42,6 +43,13 @@ new class extends Component
             ->where('expires_at', '<=', now()->addDays(60))
             ->orderBy('expires_at')
             ->get();
+    }
+
+    /** Tarjeta digital del paciente (se crea la primera vez que entra a su cuenta). */
+    #[Computed]
+    public function card(): LoyaltyCard
+    {
+        return LoyaltyCard::forPatient($this->patient);
     }
 
     #[Computed]
@@ -95,6 +103,33 @@ new class extends Component
             @svg('heroicon-o-gift', 'h-4 w-4')
             Ver premios
         </a>
+    </section>
+
+    <section class="bg-white rounded-brand p-4 space-y-3">
+        <div class="flex items-start gap-3">
+            <span class="inline-flex items-center justify-center h-9 w-9 rounded-full bg-dermo/60 text-marino shrink-0">
+                @svg('heroicon-o-credit-card', 'h-4 w-4')
+            </span>
+            <div class="space-y-0.5">
+                <p class="text-sm font-semibold text-marino">Tu tarjeta digital</p>
+                <p class="text-xs text-muted">Llévala en tu celular y muestra el código QR en tu próxima visita.</p>
+            </div>
+        </div>
+
+        @if (session('wallet_error'))
+            <p class="text-xs text-red-600" role="alert">{{ session('wallet_error') }}</p>
+        @endif
+
+        <div class="flex flex-col sm:flex-row gap-2">
+            <a href="{{ route('portal.wallet.add') }}" class="w-full sm:flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-black text-white h-11 px-4 text-sm font-medium transition-opacity hover:opacity-85">
+                @svg('heroicon-s-wallet', 'h-4 w-4')
+                {{ $this->card->hasWalletObject() ? 'Abrir en Google Wallet' : 'Agregar a Google Wallet' }}
+            </a>
+            <a href="{{ $this->card->publicUrl() }}" class="w-full sm:flex-1 inline-flex items-center justify-center gap-2 rounded-full border border-black/10 h-11 px-4 text-sm font-medium text-azul hover:border-azul transition-colors">
+                @svg('heroicon-o-qr-code', 'h-4 w-4')
+                Ver mi tarjeta
+            </a>
+        </div>
     </section>
 
     @if ($this->expiringSoon->isNotEmpty())

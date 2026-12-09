@@ -64,6 +64,22 @@ return [
         'cutoff_date' => env('BILLING_SHEET_CUTOFF_DATE'),
     ],
 
+    // Tarjeta digital en Google Wallet (HL-30 a HL-34). WALLET_DRIVER=stub
+    // no llama a Google (el botón lleva a la página de consulta del QR);
+    // google requiere el Issuer ID de la consola de Google Pay & Wallet y el
+    // JSON de una cuenta de servicio con la API de Google Wallet habilitada.
+    'google_wallet' => [
+        'driver' => env('WALLET_DRIVER', 'stub'),
+        'issuer_id' => env('GOOGLE_WALLET_ISSUER_ID'),
+        'credentials' => env('GOOGLE_WALLET_CREDENTIALS', storage_path('app/private/google-wallet-service-account.json')),
+        'class_suffix' => env('GOOGLE_WALLET_CLASS_SUFFIX', 'plan-fidelizacion'),
+        'issuer_name' => 'Harker Lloreda',
+        'program_name' => 'Plan de Fidelización',
+        'background_color' => '#335C82',
+        'logo_url' => env('GOOGLE_WALLET_LOGO_URL', rtrim((string) env('APP_URL'), '/').'/img/icons/icon-512.png'),
+        'hero_url' => env('GOOGLE_WALLET_HERO_URL'),
+    ],
+
     // Payzen/Izipay (Lyra). Ver app/Services/Payments/PayzenGateway.php y
     // PAYMENTS_DRIVER en .env.
     'payzen' => [
