@@ -52,6 +52,13 @@ new class extends Component
         return LoyaltyCard::forPatient($this->patient);
     }
 
+    /** Google Wallet no existe en iPhone/iPad: ahí solo se ofrece la consulta por QR. */
+    #[Computed]
+    public function isAppleMobile(): bool
+    {
+        return (bool) preg_match('/iPhone|iPad|iPod/i', (string) request()->userAgent());
+    }
+
     #[Computed]
     public function movements()
     {
@@ -121,10 +128,13 @@ new class extends Component
         @endif
 
         <div class="flex flex-col sm:flex-row gap-2">
-            <a href="{{ route('portal.wallet.add') }}" class="w-full sm:flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-black text-white h-11 px-4 text-sm font-medium transition-opacity hover:opacity-85">
-                @svg('heroicon-s-wallet', 'h-4 w-4')
-                {{ $this->card->hasWalletObject() ? 'Abrir en Google Wallet' : 'Agregar a Google Wallet' }}
-            </a>
+            @unless ($this->isAppleMobile)
+                {{-- Los iPad con iPadOS se identifican como Mac de escritorio: se detectan por pantalla táctil. --}}
+                <a href="{{ route('portal.wallet.add') }}" x-data x-show="! (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)" class="w-full sm:flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-black text-white h-11 px-4 text-sm font-medium transition-opacity hover:opacity-85">
+                    @svg('heroicon-s-wallet', 'h-4 w-4')
+                    {{ $this->card->hasWalletObject() ? 'Abrir en Google Wallet' : 'Agregar a Google Wallet' }}
+                </a>
+            @endunless
             <a href="{{ $this->card->publicUrl() }}" class="w-full sm:flex-1 inline-flex items-center justify-center gap-2 rounded-full border border-black/10 h-11 px-4 text-sm font-medium text-azul hover:border-azul transition-colors">
                 @svg('heroicon-o-qr-code', 'h-4 w-4')
                 Ver mi tarjeta

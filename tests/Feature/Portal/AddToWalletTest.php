@@ -72,4 +72,20 @@ class AddToWalletTest extends TestCase
             ->assertSee('Agregar a Google Wallet')
             ->assertSee(LoyaltyCard::where('patient_id', $patient->id)->sole()->publicUrl());
     }
+
+    public function test_dashboard_hides_the_wallet_button_on_iphone_but_keeps_the_qr_link(): void
+    {
+        $patient = $this->makePatient('555');
+        $this->actingAs($patient, 'patient');
+
+        $this->withHeader('User-Agent', 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1')
+            ->get(route('portal.dashboard'))
+            ->assertOk()
+            ->assertDontSee('Agregar a Google Wallet')
+            ->assertSee('Ver mi tarjeta');
+
+        $this->withHeader('User-Agent', 'Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36')
+            ->get(route('portal.dashboard'))
+            ->assertSee('Agregar a Google Wallet');
+    }
 }
