@@ -22,8 +22,9 @@
             </section>
 
             <section class="space-y-5">
-                <h1 class="text-3xl font-semibold text-marino leading-tight">Gana puntos en cada procedimiento, en el lugar donde ya confías</h1>
-                <p class="text-muted text-sm leading-relaxed">Hace parte de la experiencia Harker Lloreda: 15 años y más de 8.000 pacientes acompañados. Ahora, cada procedimiento de piel, cuerpo, cara y cabello también suma puntos para tus próximos tratamientos.</p>
+                <h1 class="text-3xl font-semibold text-marino leading-tight">Gana puntos con cada procedimiento no quirúrgico y conviértelos en nuevos beneficios</h1>
+                <p class="text-muted text-sm leading-relaxed">Haz parte de la experiencia de fidelización de Harker Lloreda. Durante más de 15 años hemos acompañado a más de 8.000 pacientes y ahora queremos premiar tu confianza.</p>
+                <p class="text-muted text-sm leading-relaxed">Cada procedimiento no quirúrgico que realices suma puntos que podrás utilizar en futuros tratamientos no quirúrgicos.</p>
             </section>
 
             <section class="bg-white rounded-brand shadow-sm ring-1 ring-black/5 divide-y divide-black/5 px-5">
@@ -31,21 +32,23 @@
                     <span class="h-8 w-8 rounded-full bg-azul text-white text-sm font-semibold flex items-center justify-center shrink-0">1</span>
                     <div>
                         <p class="text-sm font-semibold text-marino">Crea tu cuenta</p>
-                        <p class="text-xs text-muted mt-0.5">Con tu documento y correo, en menos de un minuto.</p>
+                        <p class="text-xs text-muted mt-0.5">Regístrate con tu documento y correo electrónico. Solo te tomará unos minutos.</p>
                     </div>
                 </div>
                 <div class="flex gap-4 py-4">
                     <span class="h-8 w-8 rounded-full bg-azul text-white text-sm font-semibold flex items-center justify-center shrink-0">2</span>
                     <div>
-                        <p class="text-sm font-semibold text-marino">Gana puntos</p>
-                        <p class="text-xs text-muted mt-0.5">Cada procedimiento y compra en Harker Lloreda se registra automáticamente.</p>
+                        <p class="text-sm font-semibold text-marino">Acumula puntos</p>
+                        <p class="text-xs text-muted mt-0.5">Cada compra de procedimientos no quirúrgicos realizada en Harker Lloreda sumará puntos automáticamente a tu cuenta.</p>
+                        <p class="text-xs text-muted mt-0.5">Las compras de cirugía plástica no acumulan puntos.</p>
                     </div>
                 </div>
                 <div class="flex gap-4 py-4">
                     <span class="h-8 w-8 rounded-full bg-azul text-white text-sm font-semibold flex items-center justify-center shrink-0">3</span>
                     <div>
-                        <p class="text-sm font-semibold text-marino">Canjea por premios</p>
-                        <p class="text-xs text-muted mt-0.5">Solo puntos o puntos más dinero, tú decides.</p>
+                        <p class="text-sm font-semibold text-marino">Usa tus puntos</p>
+                        <p class="text-xs text-muted mt-0.5">Redime tus puntos exclusivamente en procedimientos no quirúrgicos. También podrás combinarlos con dinero para acceder al tratamiento que prefieras.</p>
+                        <p class="text-xs text-muted mt-0.5">Los puntos no pueden canjearse por cirugías plásticas.</p>
                     </div>
                 </div>
             </section>

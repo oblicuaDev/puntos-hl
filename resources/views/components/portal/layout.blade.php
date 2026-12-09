@@ -12,11 +12,11 @@
     <link rel="apple-touch-icon" href="/img/icons/apple-touch-icon.png">
     <link rel="canonical" href="{{ url()->current() }}">
     <title>{{ $title ?? 'Plan de Fidelización Harker Lloreda' }}</title>
-    <meta name="description" content="{{ $description ?? 'Acumula puntos en cada procedimiento con Harker Lloreda y cámbialos por tratamientos, bonos y productos.' }}">
+    <meta name="description" content="{{ $description ?? 'Acumula puntos con cada procedimiento no quirúrgico en Harker Lloreda y úsalos en tus próximos tratamientos no quirúrgicos.' }}">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Plan de Fidelización Harker Lloreda">
     <meta property="og:title" content="{{ $title ?? 'Plan de Fidelización Harker Lloreda' }}">
-    <meta property="og:description" content="{{ $description ?? 'Acumula puntos en cada procedimiento con Harker Lloreda y cámbialos por tratamientos, bonos y productos.' }}">
+    <meta property="og:description" content="{{ $description ?? 'Acumula puntos con cada procedimiento no quirúrgico en Harker Lloreda y úsalos en tus próximos tratamientos no quirúrgicos.' }}">
     <meta property="og:url" content="{{ url()->current() }}">
     @vite(['resources/css/app.css'])
     {{ Vite::fonts() }}
