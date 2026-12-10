@@ -83,4 +83,24 @@ class RewardCatalogTest extends TestCase
         $this->assertTrue($titles->contains('Botox Facial'));
         $this->assertFalse($titles->contains('Limpieza Dental'));
     }
+
+    /** Antes los enlaces apuntaban a /livewire/update?page=2 tras ordenar y daban 405. */
+    public function test_pagination_is_handled_by_livewire_after_sorting(): void
+    {
+        foreach (range(1, 15) as $i) {
+            Reward::create(['slug' => "premio-{$i}", 'title' => "Premio {$i}", 'price_cop' => $i * 1000]);
+        }
+
+        $component = Livewire::test('portal.reward-catalog')
+            ->set('sort', 'points_desc')
+            ->assertDontSee('livewire/update?page')
+            ->assertDontSee('pagination.next')
+            ->assertSee('Siguiente');
+
+        $component->call('nextPage');
+        $this->assertSame(['Premio 3', 'Premio 2', 'Premio 1'], $component->get('rewards')->pluck('title')->all());
+
+        $component->set('sort', 'points_asc');
+        $this->assertSame(1, $component->get('rewards')->currentPage());
+    }
 }

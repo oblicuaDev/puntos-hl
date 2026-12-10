@@ -6,9 +6,12 @@ use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Url;
 use Livewire\Component;
+use Livewire\WithPagination;
 
 new class extends Component
 {
+    use WithPagination;
+
     #[Url]
     public string $search = '';
 
@@ -17,6 +20,14 @@ new class extends Component
 
     #[Url]
     public string $sort = 'relevance';
+
+    /** Cualquier cambio de filtro vuelve a la primera página. */
+    public function updated(string $property): void
+    {
+        if (in_array($property, ['search', 'categoryId', 'sort'], true)) {
+            $this->resetPage();
+        }
+    }
 
     #[Computed]
     public function balance(): int
