@@ -18,6 +18,13 @@ class LoyaltyCardSyncTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        config(['services.google_wallet.enabled' => true]);
+    }
+
     private function makePatient(): Patient
     {
         return Patient::create([
@@ -99,5 +106,17 @@ class LoyaltyCardSyncTest extends TestCase
         $wallet->shouldReceive('syncObject')->once()->withArgs(fn (LoyaltyCard $synced) => $synced->is($card));
 
         (new SyncLoyaltyCardToWallet($patient->id))->handle($wallet);
+    }
+
+    public function test_nothing_is_queued_while_wallet_is_disabled(): void
+    {
+        config(['services.google_wallet.enabled' => false]);
+        Queue::fake();
+        $patient = $this->makePatient();
+        LoyaltyCard::forPatient($patient)->update(['wallet_object_id' => 'stub.paciente-'.$patient->id]);
+
+        $patient->update(['status' => 'blocked']);
+
+        Queue::assertNothingPushed();
     }
 }

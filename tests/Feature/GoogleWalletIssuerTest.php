@@ -144,7 +144,7 @@ class GoogleWalletIssuerTest extends TestCase
         Http::assertSent(fn (Request $request) => $request->method() === 'POST'
             && str_ends_with($request->url(), '/loyaltyClass')
             && $request['id'] === '3388000000012345678.plan-fidelizacion'
-            && $request['issuerName'] === 'Harker Lloreda'
+            && $request['issuerName'] === 'Harker & Lloreda'
             && $request['programName'] === 'Plan de Fidelización');
     }
 
@@ -159,5 +159,21 @@ class GoogleWalletIssuerTest extends TestCase
         $this->expectExceptionMessage('agrega la cuenta de servicio como usuario del emisor');
 
         (new GoogleWalletIssuer)->syncObject($this->makeCard());
+    }
+
+    public function test_replaces_an_object_id_left_by_the_stub_driver(): void
+    {
+        Http::fake([
+            'oauth2.googleapis.com/token' => Http::response(['access_token' => 'token-123']),
+            'walletobjects.googleapis.com/*' => Http::response(['id' => 'ok']),
+        ]);
+        $card = $this->makeCard();
+        $card->update(['wallet_object_id' => 'stub.paciente-'.$card->patient_id]);
+
+        (new GoogleWalletIssuer)->syncObject($card);
+
+        $objectId = '3388000000012345678.paciente-'.$card->patient_id;
+        $this->assertSame($objectId, $card->fresh()->wallet_object_id);
+        Http::assertSent(fn (Request $request) => $request->method() === 'PATCH' && $request['id'] === $objectId);
     }
 }

@@ -135,9 +135,16 @@ class GoogleWalletIssuer implements WalletIssuer
         ];
     }
 
+    /** Ignora ids de otro emisor o del driver stub (p. ej. «stub.paciente-12»). */
     private function objectId(LoyaltyCard $card): string
     {
-        return $card->wallet_object_id ?? $this->issuerId().'.'.$card->walletObjectSuffix();
+        $prefix = $this->issuerId().'.';
+
+        if ($card->wallet_object_id !== null && str_starts_with($card->wallet_object_id, $prefix)) {
+            return $card->wallet_object_id;
+        }
+
+        return $prefix.$card->walletObjectSuffix();
     }
 
     private function issuerId(): string

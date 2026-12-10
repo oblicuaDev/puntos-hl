@@ -30,6 +30,10 @@ class SyncLoyaltyCardToWallet implements ShouldBeUnique, ShouldQueue, ShouldQueu
     /** Encola la sincronización solo si el paciente ya tiene la tarjeta en Wallet. */
     public static function dispatchIfIssued(int $patientId): void
     {
+        if (! config('services.google_wallet.enabled')) {
+            return;
+        }
+
         $issued = LoyaltyCard::where('patient_id', $patientId)
             ->whereNotNull('wallet_object_id')
             ->exists();

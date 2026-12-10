@@ -14,6 +14,13 @@ class AddToWalletTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        config(['services.google_wallet.enabled' => true]);
+    }
+
     private function makePatient(string $document): Patient
     {
         return Patient::create([
@@ -87,5 +94,20 @@ class AddToWalletTest extends TestCase
         $this->withHeader('User-Agent', 'Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36')
             ->get(route('portal.dashboard'))
             ->assertSee('Agregar a Google Wallet');
+    }
+
+    public function test_wallet_button_and_route_are_off_when_wallet_is_disabled(): void
+    {
+        config(['services.google_wallet.enabled' => false]);
+        $patient = $this->makePatient('666');
+        $this->actingAs($patient, 'patient');
+
+        $this->get(route('portal.dashboard'))
+            ->assertOk()
+            ->assertDontSee('Agregar a Google Wallet')
+            ->assertSee('Ver mi tarjeta');
+
+        $this->get(route('portal.wallet.add'))->assertNotFound();
+        $this->assertNull(LoyaltyCard::where('patient_id', $patient->id)->value('wallet_object_id'));
     }
 }

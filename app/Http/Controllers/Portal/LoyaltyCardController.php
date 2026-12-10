@@ -45,6 +45,8 @@ class LoyaltyCardController extends Controller
      */
     public function addToWallet(WalletIssuer $wallet): RedirectResponse
     {
+        abort_unless(config('services.google_wallet.enabled'), 404);
+
         $card = LoyaltyCard::forPatient(Auth::guard('patient')->user());
 
         try {

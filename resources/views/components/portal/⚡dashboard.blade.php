@@ -53,6 +53,13 @@ new class extends Component
     }
 
     /** Google Wallet no existe en iPhone/iPad: ahí solo se ofrece la consulta por QR. */
+    /** El botón de Wallet solo se ofrece con GOOGLE_WALLET_ENABLED y fuera de iPhone/iPad. */
+    #[Computed]
+    public function showsWalletButton(): bool
+    {
+        return config('services.google_wallet.enabled') && ! $this->isAppleMobile;
+    }
+
     #[Computed]
     public function isAppleMobile(): bool
     {
@@ -128,13 +135,13 @@ new class extends Component
         @endif
 
         <div class="flex flex-col sm:flex-row gap-2">
-            @unless ($this->isAppleMobile)
+            @if ($this->showsWalletButton)
                 {{-- Los iPad con iPadOS se identifican como Mac de escritorio: se detectan por pantalla táctil. --}}
                 <a href="{{ route('portal.wallet.add') }}" x-data x-show="! (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)" class="w-full sm:flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-black text-white h-11 px-4 text-sm font-medium transition-opacity hover:opacity-85">
                     @svg('heroicon-s-wallet', 'h-4 w-4')
                     {{ $this->card->hasWalletObject() ? 'Abrir en Google Wallet' : 'Agregar a Google Wallet' }}
                 </a>
-            @endunless
+            @endif
             <a href="{{ $this->card->publicUrl() }}" class="w-full sm:flex-1 inline-flex items-center justify-center gap-2 rounded-full border border-black/10 h-11 px-4 text-sm font-medium text-azul hover:border-azul transition-colors">
                 @svg('heroicon-o-qr-code', 'h-4 w-4')
                 Ver mi tarjeta

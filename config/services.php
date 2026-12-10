@@ -64,19 +64,22 @@ return [
         'cutoff_date' => env('BILLING_SHEET_CUTOFF_DATE'),
     ],
 
-    // Tarjeta digital en Google Wallet (HL-30 a HL-34). WALLET_DRIVER=stub
+    // Tarjeta digital en Google Wallet (HL-30 a HL-34). GOOGLE_WALLET_ENABLED
+    // muestra el botón «Agregar a Google Wallet» y activa la sincronización;
+    // apagado, el portal solo ofrece la consulta por QR. WALLET_DRIVER=stub
     // no llama a Google (el botón lleva a la página de consulta del QR);
     // google requiere el Issuer ID de la consola de Google Pay & Wallet y el
     // JSON de una cuenta de servicio con la API de Google Wallet habilitada.
     'google_wallet' => [
+        'enabled' => (bool) env('GOOGLE_WALLET_ENABLED', false),
         'driver' => env('WALLET_DRIVER', 'stub'),
         'issuer_id' => env('GOOGLE_WALLET_ISSUER_ID'),
         'credentials' => env('GOOGLE_WALLET_CREDENTIALS', storage_path('app/private/google-wallet-service-account.json')),
         'class_suffix' => env('GOOGLE_WALLET_CLASS_SUFFIX', 'plan-fidelizacion'),
-        'issuer_name' => 'Harker Lloreda',
+        'issuer_name' => 'Harker & Lloreda',
         'program_name' => 'Plan de Fidelización',
         'background_color' => '#335C82',
-        'logo_url' => env('GOOGLE_WALLET_LOGO_URL', rtrim((string) env('APP_URL'), '/').'/img/icons/icon-512.png'),
+        'logo_url' => env('GOOGLE_WALLET_LOGO_URL', rtrim((string) env('APP_URL'), '/').'/img/wallet/logo.png'),
         'hero_url' => env('GOOGLE_WALLET_HERO_URL'),
     ],
 
