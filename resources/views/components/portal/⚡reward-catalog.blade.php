@@ -133,7 +133,7 @@ new class extends Component
                 $missing = max(0, $points - $this->balance);
             @endphp
             <a href="{{ route('portal.rewards.show', $reward) }}" wire:navigate class="group bg-white rounded-brand overflow-hidden flex flex-col shadow-sm ring-1 ring-black/5 transition-shadow hover:shadow-md">
-                <div class="aspect-[4/3] bg-[#EEF3F7] relative flex items-center justify-center text-steel">
+                <div class="aspect-[4/3] overflow-hidden bg-[#EEF3F7] relative flex items-center justify-center text-steel">
                     @if ($reward->images->first())
                         <img src="{{ Storage::url($reward->images->first()->path) }}" alt="" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
                     @else
