@@ -65,7 +65,7 @@ class ImportOpeningBalancesTest extends TestCase
         $sandra = Patient::where('document_number', '52287290')->sole();
         $this->assertSame(26186, $sandra->pointsBalance()); // 1 pt por cada $1.000, no la columna de la base
         $this->assertSame('+573125378053', $sandra->phone);
-        $this->assertSame('Reyes Sandra', $sandra->fullName());
+        $this->assertSame(['Sandra', 'Reyes'], [$sandra->first_name, $sandra->last_name]); // la base trae "REYES SANDRA"
         $this->assertFalse(Hash::check('52287290', $sandra->password));
 
         $movement = $sandra->pointMovements()->sole();

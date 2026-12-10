@@ -112,7 +112,7 @@ class SyncBillingSheetTest extends TestCase
 
         // Paciente nuevo: creado con los datos de la hoja.
         $sandra = Patient::where('document_number', '52287290')->sole();
-        $this->assertSame('Reyes Sandra', $sandra->fullName());
+        $this->assertSame(['Sandra', 'Reyes'], [$sandra->first_name, $sandra->last_name]); // la base trae "REYES SANDRA"
         $this->assertSame('+573125378053', $sandra->phone);
         $this->assertSame('sandra@example.com', $sandra->email);
         $this->assertSame(26186, $sandra->pointsBalance());
