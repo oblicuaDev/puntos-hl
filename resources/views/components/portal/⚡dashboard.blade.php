@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\LoyaltyCard;
+use App\Models\Patient;
 use App\Models\PointBatch;
 use App\Models\Reward;
 use Illuminate\Support\Facades\Auth;
@@ -57,7 +58,7 @@ new class extends Component
     #[Computed]
     public function showsWalletButton(): bool
     {
-        return config('services.google_wallet.enabled') && ! $this->isAppleMobile;
+        return Patient::canUseGoogleWallet(Auth::guard('patient')->id()) && ! $this->isAppleMobile;
     }
 
     #[Computed]

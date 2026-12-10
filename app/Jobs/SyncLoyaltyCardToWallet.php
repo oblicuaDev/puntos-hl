@@ -3,6 +3,7 @@
 namespace App\Jobs;
 
 use App\Models\LoyaltyCard;
+use App\Models\Patient;
 use App\Services\Wallet\WalletIssuer;
 use Illuminate\Contracts\Queue\ShouldBeUnique;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -30,7 +31,7 @@ class SyncLoyaltyCardToWallet implements ShouldBeUnique, ShouldQueue, ShouldQueu
     /** Encola la sincronización solo si el paciente ya tiene la tarjeta en Wallet. */
     public static function dispatchIfIssued(int $patientId): void
     {
-        if (! config('services.google_wallet.enabled')) {
+        if (! Patient::canUseGoogleWallet($patientId)) {
             return;
         }
 

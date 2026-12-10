@@ -110,4 +110,24 @@ class AddToWalletTest extends TestCase
         $this->get(route('portal.wallet.add'))->assertNotFound();
         $this->assertNull(LoyaltyCard::where('patient_id', $patient->id)->value('wallet_object_id'));
     }
+
+    public function test_test_patients_see_wallet_while_it_is_disabled_for_everyone_else(): void
+    {
+        $tester = $this->makePatient('777');
+        $other = $this->makePatient('888');
+        config([
+            'services.google_wallet.enabled' => false,
+            'services.google_wallet.test_patient_ids' => [$tester->id],
+        ]);
+
+        $this->actingAs($tester, 'patient')
+            ->get(route('portal.dashboard'))
+            ->assertSee('Agregar a Google Wallet');
+        $this->get(route('portal.wallet.add'))->assertRedirect();
+
+        $this->actingAs($other, 'patient')
+            ->get(route('portal.dashboard'))
+            ->assertDontSee('Agregar a Google Wallet');
+        $this->get(route('portal.wallet.add'))->assertNotFound();
+    }
 }

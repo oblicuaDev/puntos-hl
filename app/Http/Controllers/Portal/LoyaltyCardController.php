@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Portal;
 
 use App\Http\Controllers\Controller;
 use App\Models\LoyaltyCard;
+use App\Models\Patient;
 use App\Services\Wallet\WalletException;
 use App\Services\Wallet\WalletIssuer;
 use Illuminate\Http\RedirectResponse;
@@ -45,7 +46,7 @@ class LoyaltyCardController extends Controller
      */
     public function addToWallet(WalletIssuer $wallet): RedirectResponse
     {
-        abort_unless(config('services.google_wallet.enabled'), 404);
+        abort_unless(Patient::canUseGoogleWallet(Auth::guard('patient')->id()), 404);
 
         $card = LoyaltyCard::forPatient(Auth::guard('patient')->user());
 

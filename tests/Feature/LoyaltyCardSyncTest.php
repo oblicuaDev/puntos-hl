@@ -119,4 +119,19 @@ class LoyaltyCardSyncTest extends TestCase
 
         Queue::assertNothingPushed();
     }
+
+    public function test_test_patients_are_synced_while_wallet_is_disabled(): void
+    {
+        Queue::fake();
+        $patient = $this->makePatient();
+        config([
+            'services.google_wallet.enabled' => false,
+            'services.google_wallet.test_patient_ids' => [$patient->id],
+        ]);
+        LoyaltyCard::forPatient($patient)->update(['wallet_object_id' => 'stub.paciente-'.$patient->id]);
+
+        $patient->update(['status' => 'blocked']);
+
+        Queue::assertPushed(SyncLoyaltyCardToWallet::class);
+    }
 }

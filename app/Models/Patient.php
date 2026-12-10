@@ -72,6 +72,13 @@ class Patient extends Authenticatable
         return trim($this->document_type.' ••••'.mb_substr((string) $this->document_number, -4));
     }
 
+    /** Wallet encendido para todos, o solo para los pacientes de prueba mientras Google aprueba la publicación. */
+    public static function canUseGoogleWallet(int $patientId): bool
+    {
+        return config('services.google_wallet.enabled')
+            || in_array($patientId, config('services.google_wallet.test_patient_ids', []), true);
+    }
+
     /** Saldo vigente: suma de puntos restantes en lotes activos no vencidos. */
     public function pointsBalance(): int
     {

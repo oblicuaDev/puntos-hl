@@ -72,6 +72,8 @@ return [
     // JSON de una cuenta de servicio con la API de Google Wallet habilitada.
     'google_wallet' => [
         'enabled' => (bool) env('GOOGLE_WALLET_ENABLED', false),
+        // Pacientes (ids separados por coma) que ven Wallet aunque esté apagado, para pruebas.
+        'test_patient_ids' => array_values(array_filter(array_map('intval', explode(',', (string) env('GOOGLE_WALLET_TEST_PATIENT_IDS', ''))))),
         'driver' => env('WALLET_DRIVER', 'stub'),
         'issuer_id' => env('GOOGLE_WALLET_ISSUER_ID'),
         'credentials' => env('GOOGLE_WALLET_CREDENTIALS', storage_path('app/private/google-wallet-service-account.json')),
