@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="theme-color" content="#335C82">
-    <title>Plan de Fidelización — Acceso superadmin</title>
+    <title>Club VIP — Acceso superadmin</title>
     @vite(['resources/css/app.css'])
     {{ Vite::fonts() }}
 </head>

@@ -7,4 +7,4 @@ Dinero pagado: ${{ number_format($redemption->money_amount_cop, 0, ',', '.') }} 
 
 Nos pondremos en contacto contigo en el menor tiempo posible para agendar tu cita, o puedes comunicarte directamente a nuestros canales de atención.
 
-Gracias por ser parte del Plan de Fidelización de Harker Lloreda.
+Gracias por ser parte del Club VIP de Harker Lloreda.

@@ -21,7 +21,7 @@ new class extends Component
     {
         $page = LegalPage::where('slug', self::SLUG)->first();
 
-        $this->title = $page->title ?? 'Términos y condiciones — Plan de Fidelización';
+        $this->title = $page->title ?? 'Términos y condiciones — Club VIP';
         $this->body_html = $page->body_html ?? '';
     }
 

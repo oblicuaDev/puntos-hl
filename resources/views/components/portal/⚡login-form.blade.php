@@ -48,7 +48,7 @@ new class extends Component
         $patient = $this->findPatient();
 
         if (! $patient) {
-            $this->addError('document', 'Este documento no está registrado en el plan de puntos. Si eres paciente de Harker Lloreda, comunícate con la clínica.');
+            $this->addError('document', 'Este documento no está registrado en el Club VIP. Si eres paciente de Harker Lloreda, comunícate con la clínica.');
 
             return;
         }

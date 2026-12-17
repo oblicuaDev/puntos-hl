@@ -15,7 +15,7 @@ class RedemptionConfirmedMail extends Mailable
 
     public function build(): self
     {
-        return $this->subject('Confirmación de tu canje — Plan de Fidelización Harker Lloreda')
+        return $this->subject('Confirmación de tu canje — Club VIP Harker Lloreda')
             ->view('emails.redemption-confirmed', ['redemption' => $this->redemption])
             ->text('emails.redemption-confirmed-text', ['redemption' => $this->redemption]);
     }

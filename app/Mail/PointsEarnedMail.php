@@ -15,7 +15,7 @@ class PointsEarnedMail extends Mailable
 
     public function build(): self
     {
-        return $this->subject('Acumulaste '.number_format($this->points, 0, ',', '.').' puntos — Plan de Fidelización Harker Lloreda')
+        return $this->subject('Acumulaste '.number_format($this->points, 0, ',', '.').' puntos — Club VIP Harker Lloreda')
             ->view('emails.points-earned')
             ->text('emails.points-earned-text');
     }

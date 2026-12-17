@@ -6,7 +6,7 @@
         {
             "slug": "puntos-acumulados",
             "archivo": "puntos-acumulados.html",
-            "asunto": "Acumulaste {{puntos}} puntos — Plan de Fidelización Harker Lloreda",
+            "asunto": "Acumulaste {{puntos}} puntos — Club VIP Harker Lloreda",
             "destinatario": "Paciente",
             "ejemplo": {
                 "nombre": "María",
@@ -19,7 +19,7 @@
         {
             "slug": "canje-confirmado",
             "archivo": "canje-confirmado.html",
-            "asunto": "Confirmación de tu canje — Plan de Fidelización Harker Lloreda",
+            "asunto": "Confirmación de tu canje — Club VIP Harker Lloreda",
             "destinatario": "Paciente",
             "ejemplo": {
                 "nombre": "María",

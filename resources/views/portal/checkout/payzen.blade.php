@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Pago seguro — Plan de Fidelización</title>
+    <title>Pago seguro — Club VIP</title>
     @vite(['resources/css/app.css'])
 
     {{-- Mismo patrón probado en producción en harker_lloreda/includes/head.php:

@@ -5,7 +5,7 @@
         </span>
         @if ($reason === 'inactive')
             <h1 class="text-xl font-semibold text-marino">Tarjeta inactiva</h1>
-            <p class="text-sm text-muted">Esta tarjeta no está activa en el Plan de Fidelización. Comunícate con Harker Lloreda para más información.</p>
+            <p class="text-sm text-muted">Esta tarjeta no está activa en el Club VIP. Comunícate con Harker Lloreda para más información.</p>
         @else
             <h1 class="text-xl font-semibold text-marino">Tarjeta no válida</h1>
             <p class="text-sm text-muted">El código escaneado no corresponde a una tarjeta vigente. Si renovaste tu tarjeta, usa la más reciente.</p>

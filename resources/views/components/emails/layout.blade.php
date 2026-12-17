@@ -28,7 +28,7 @@
                     </tr>
                     <tr>
                         <td style="padding:18px 36px 28px;border-top:1px solid #E7E5E1;">
-                            <p style="margin:0;font-size:12px;line-height:1.6;color:#6B6C6F;">Este es un mensaje automático del Plan de Fidelización Harker · Lloreda. Por favor no respondas a este correo.</p>
+                            <p style="margin:0;font-size:12px;line-height:1.6;color:#6B6C6F;">Este es un mensaje automático del Club VIP Harker · Lloreda. Por favor no respondas a este correo.</p>
                         </td>
                     </tr>
                 </table>

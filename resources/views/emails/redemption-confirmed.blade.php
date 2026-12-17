@@ -31,6 +31,6 @@
         Nos pondremos en contacto contigo en el menor tiempo posible para agendar tu cita, o puedes comunicarte directamente a nuestros canales de atención.
     </p>
     <p style="margin:0;font-size:14px;line-height:1.6;color:#44484D;">
-        Gracias por ser parte del Plan de Fidelización de Harker Lloreda.
+        Gracias por ser parte del Club VIP de Harker Lloreda.
     </p>
 </x-emails.layout>

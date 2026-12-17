@@ -93,7 +93,7 @@ new class extends Component
     <section class="bg-azul text-white rounded-brand p-5 space-y-4">
         <div class="flex items-start justify-between gap-3">
             <div class="min-w-0">
-                <p class="text-xs uppercase tracking-wider opacity-80">Plan de Fidelización</p>
+                <p class="text-xs uppercase tracking-wider opacity-80">Club VIP</p>
                 <h1 class="text-lg font-semibold mt-1 truncate">{{ $patient->fullName() }}</h1>
                 <p class="text-xs opacity-80 tabular-nums">{{ $patient->maskedDocument() }} · {{ $this->card->membershipNumber() }}</p>
             </div>

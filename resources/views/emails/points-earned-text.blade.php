@@ -7,4 +7,4 @@ Tu nuevo saldo: {{ number_format($balance, 0, ',', '.') }} puntos
 
 Estos puntos tienen una vigencia de {{ (int) setting('points_expiration_months', 12) }} meses. Puedes consultarlos y redimirlos en {{ url('/') }}.
 
-Gracias por ser parte del Plan de Fidelización de Harker Lloreda.
+Gracias por ser parte del Club VIP de Harker Lloreda.

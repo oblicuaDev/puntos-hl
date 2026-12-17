@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="refresh" content="3">
-    <title>Procesando tu pago — Plan de Fidelización</title>
+    <title>Procesando tu pago — Club VIP</title>
     @vite(['resources/css/app.css'])
 </head>
 <body class="min-h-screen bg-[#FAF8F5] font-sans text-ink flex items-center justify-center p-6">

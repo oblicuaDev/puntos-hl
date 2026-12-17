@@ -11,11 +11,11 @@
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="apple-touch-icon" href="/img/icons/apple-touch-icon.png">
     <link rel="canonical" href="{{ url()->current() }}">
-    <title>{{ $title ?? 'Plan de Fidelización Harker Lloreda' }}</title>
+    <title>{{ $title ?? 'Club VIP Harker Lloreda' }}</title>
     <meta name="description" content="{{ $description ?? 'Acumula puntos con cada procedimiento no quirúrgico en Harker Lloreda y úsalos en tus próximos tratamientos no quirúrgicos.' }}">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Plan de Fidelización Harker Lloreda">
-    <meta property="og:title" content="{{ $title ?? 'Plan de Fidelización Harker Lloreda' }}">
+    <meta property="og:site_name" content="Club VIP Harker Lloreda">
+    <meta property="og:title" content="{{ $title ?? 'Club VIP Harker Lloreda' }}">
     <meta property="og:description" content="{{ $description ?? 'Acumula puntos con cada procedimiento no quirúrgico en Harker Lloreda y úsalos en tus próximos tratamientos no quirúrgicos.' }}">
     <meta property="og:url" content="{{ url()->current() }}">
     @vite(['resources/css/app.css'])
@@ -44,7 +44,7 @@
 
     <footer class="px-5 pb-4 max-w-2xl mx-auto text-center">
         <p class="text-[11px] text-muted">
-            Plan de fidelización de
+            Club VIP de
             <a href="{{ config('services.harker.site_url') }}" class="underline underline-offset-2">Harker Lloreda</a>
             · Desarrollado por
             <a href="https://oblicua.co" target="_blank" rel="noopener" class="underline underline-offset-2">Oblicua</a>
