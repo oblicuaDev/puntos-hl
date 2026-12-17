@@ -145,7 +145,7 @@ class GoogleWalletIssuerTest extends TestCase
             && str_ends_with($request->url(), '/loyaltyClass')
             && $request['id'] === '3388000000012345678.plan-fidelizacion'
             && $request['issuerName'] === 'Harker & Lloreda'
-            && $request['programName'] === 'Plan de Fidelización');
+            && $request['programName'] === 'Club VIP');
     }
 
     public function test_explains_a_missing_issuer_permission(): void

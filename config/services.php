@@ -79,7 +79,7 @@ return [
         'credentials' => env('GOOGLE_WALLET_CREDENTIALS', storage_path('app/private/google-wallet-service-account.json')),
         'class_suffix' => env('GOOGLE_WALLET_CLASS_SUFFIX', 'plan-fidelizacion'),
         'issuer_name' => 'Harker & Lloreda',
-        'program_name' => 'Plan de Fidelización',
+        'program_name' => 'Club VIP',
         'background_color' => '#335C82',
         'logo_url' => env('GOOGLE_WALLET_LOGO_URL', rtrim((string) env('APP_URL'), '/').'/img/wallet/logo.png'),
         'hero_url' => env('GOOGLE_WALLET_HERO_URL'),
